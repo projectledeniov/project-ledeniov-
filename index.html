@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>project ledeniov</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+:root{
+--text:#ffffff;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+overflow:hidden;
+position:relative;
+
+background:
+linear-gradient(
+135deg,
+#050505 0%,
+#0b0b0b 35%,
+#171717 70%,
+#242424 100%
+);
+
+color:var(--text);
+}
+
+/* атмосферный туман */
+
+body::before{
+content:"";
+position:absolute;
+width:1200px;
+height:1200px;
+
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,0.10),
+transparent 70%
+);
+
+top:-500px;
+left:-500px;
+
+filter:blur(120px);
+
+animation:fog1 35s ease-in-out infinite;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:1000px;
+height:1000px;
+
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,0.05),
+transparent 75%
+);
+
+right:-400px;
+bottom:-400px;
+
+filter:blur(140px);
+
+animation:fog2 45s ease-in-out infinite;
+}
+
+@keyframes fog1{
+50%{
+transform:
+translate(180px,100px)
+scale(1.08);
+}
+}
+
+@keyframes fog2{
+50%{
+transform:
+translate(-160px,-120px)
+scale(1.12);
+}
+}
+
+/* карточка */
+
+.container{
+
+position:relative;
+z-index:2;
+
+width:100%;
+max-width:520px;
+
+padding:50px 30px;
+
+background:rgba(255,255,255,0.06);
+
+backdrop-filter:blur(25px);
+-webkit-backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,0.10);
+
+border-radius:36px;
+
+box-shadow:
+0 25px 80px rgba(0,0,0,0.45);
+
+animation:appear 1.2s ease;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(35px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* аватар */
+
+.avatar{
+
+width:150px;
+height:150px;
+
+margin:0 auto 32px;
+
+border-radius:50%;
+
+overflow:hidden;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,0.16),
+rgba(255,255,255,0.06)
+);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border:1px solid rgba(255,255,255,0.18);
+
+box-shadow:
+0 0 30px rgba(255,255,255,0.12),
+0 0 60px rgba(255,255,255,0.08),
+0 0 100px rgba(255,255,255,0.05);
+
+animation:pulse 5s ease-in-out infinite;
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+filter:brightness(1.05);
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.04);
+
+box-shadow:
+0 0 40px rgba(255,255,255,0.14),
+0 0 80px rgba(255,255,255,0.10),
+0 0 120px rgba(255,255,255,0.06);
+}
+}
+
+/* заголовок */
+
+h1{
+
+text-align:center;
+
+font-size:40px;
+
+font-weight:900;
+
+letter-spacing:-1px;
+
+margin-bottom:20px;
+
+text-transform:lowercase;
+
+text-shadow:
+0 0 8px rgba(255,255,255,0.18),
+0 0 25px rgba(255,255,255,0.10),
+0 0 60px rgba(255,255,255,0.05);
+}
+
+/* описание */
+
+.description{
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:800;
+
+line-height:1.8;
+
+margin-bottom:42px;
+
+color:#f2f2f2;
+}
+
+/* ссылки */
+
+.links{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.link{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:78px;
+
+text-decoration:none;
+
+color:white;
+
+font-size:19px;
+font-weight:900;
+
+letter-spacing:0.3px;
+
+border-radius:22px;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,0.12),
+rgba(255,255,255,0.07)
+);
+
+border:
+1px solid rgba(255,255,255,0.12);
+
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.25);
+
+transition:
+transform .25s ease,
+background .25s ease,
+box-shadow .25s ease;
+}
+
+.link:hover{
+
+background:
+rgba(255,255,255,0.16);
+
+transform:
+translateY(-4px);
+
+box-shadow:
+0 15px 40px rgba(0,0,0,0.30),
+0 0 25px rgba(255,255,255,0.08);
+}
+
+.link:active{
+
+transform:
+scale(0.97);
+
+background:
+rgba(255,255,255,0.20);
+
+box-shadow:
+0 0 35px rgba(255,255,255,0.16);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="avatar">
+<img src="avatar.jpg">
+</div>
+
+<h1>project ledeniov</h1>
+
+<p class="description">
+в этих соцсетях я по своему упорядочиваю материю,<br>
+присоединяйся к процессу
+</p>
+
+<div class="links">
+
+<a
+class="link"
+href="https://t.me/projectledeniovperehod/"
+target="_blank">
+telegram
+</a>
+
+<a
+class="link"
+href="https://youtube.com/@project.ledeniov"
+target="_blank">
+youtube
+</a>
+
+<a
+class="link"
+href="https://tiktok.com/@project.ledeniov"
+target="_blank">
+tiktok
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
